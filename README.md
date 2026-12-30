@@ -106,4 +106,4 @@ If these rules are useful to you, you can support this work via [GitHub Sponsors
 
 ## License
 
-All contents of this repository, including rules and logs, are licensed under the [MIT License](LICENSE).
+All contents of this repository, including rules and logs, are released under the [Detection Rule License (DRL) 1.1](LICENSE), the same license that SigmaHQ uses for its rules. It allows private and commercial use, as long as the author of a rule is credited when you share the rule or show its matches.
