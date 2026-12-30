@@ -29,6 +29,7 @@ All vulnerabilities covered by this repository, most recent first.
 | 2026-11-09 | GPUStack / GPUStack | [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-102895) | [CVE-2026-102895](rules/2026/11/CVE-2026-102895) |
 | 2026-11-09 | SignalWire / FreeSWITCH | [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-116779) | [CVE-2026-116779](rules/2026/11/CVE-2026-116779) |
 | 2026-11-03 | WordPress / WordPress Core | [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-119977) | [CVE-2026-119977](rules/2026/11/CVE-2026-119977) |
+| 2026-10-23 | Collabora / Collabora Online - Built-in CODE Server | [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-110447) | [CVE-2026-110447](rules/2026/10/CVE-2026-110447) |
 
 ## Validated vulnerabilities without Sigma rules
 
