@@ -1,8 +1,5 @@
 # Emerging Threats Sigma Rules
 
-[![Sigma Rule Tests](https://github.com/thomaspatzke/emerging-threats-sigma-rules/actions/workflows/tests.yml/badge.svg)](https://github.com/thomaspatzke/emerging-threats-sigma-rules/actions/workflows/tests.yml)
-[![Sponsor](https://img.shields.io/badge/Sponsor-thomaspatzke-ea4aaa?logo=githubsponsors)](https://github.com/sponsors/thomaspatzke)
-
 AI-generated [Sigma](https://sigmahq.io) rules for vulnerabilities that are currently exploited in the wild, together with the logs they were developed with.
 
 The focus is on **fast releases**. New rules are published as soon as they pass the automated tests, after a shortened, AI-based review. They do not go through the strict human review of the [SigmaHQ rule repository](https://github.com/SigmaHQ/sigma). Selected rules are proposed there later as pull requests.
