@@ -110,7 +110,7 @@ There are several ways to support this project:
 - **Logs.** Logs of exploitation activity, from a lab or a real incident, make it possible to create or improve rules without a reproduction. Logs of benign activity help to find false positives.
 - **Sponsoring.** If these rules are useful to you, you can support this work financially via [GitHub Sponsors](https://github.com/sponsors/thomaspatzke).
 
-To offer a lab environment or logs, please open an [issue](https://github.com/thomaspatzke/emerging-threats-sigma-rules/issues) that describes what you can provide. Issues are public: do not post credentials, access details or logs with confidential or personal data there. Only provide environments and logs that you are allowed to share, and mention if logs must not be published in this repository.
+To offer a lab environment or logs, please open an [issue](https://github.com/thomaspatzke/emerging-threats-sigma-rules/issues) that describes what you can provide, or write to [thomas@patzke.org](mailto:thomas@patzke.org) if you prefer to do this privately. Issues are public: do not post credentials, access details or logs with confidential or personal data there. Only provide environments and logs that you are allowed to share, and mention if logs must not be published in this repository.
 
 ## License
 
