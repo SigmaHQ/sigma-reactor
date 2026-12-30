@@ -30,6 +30,7 @@ All vulnerabilities covered by this repository, most recent first.
 | 2026-11-09 | SignalWire / FreeSWITCH | [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-116779) | [CVE-2026-116779](rules/2026/11/CVE-2026-116779) |
 | 2026-11-03 | WordPress / WordPress Core | [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-119977) | [CVE-2026-119977](rules/2026/11/CVE-2026-119977) |
 | 2026-10-23 | Collabora / Collabora Online - Built-in CODE Server | [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-110447) | [CVE-2026-110447](rules/2026/10/CVE-2026-110447) |
+| 2026-10-20 | Plex / Media Server | [CISA KEV CVE-2026-96652](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-96652)<br>[CISA KEV CVE-2026-96654](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-96654)<br>[CISA KEV CVE-2026-96655](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-96655)<br>[CISA KEV CVE-2026-96656](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-96656) | [CVE-2026-96652, CVE-2026-96654, CVE-2026-96655, CVE-2026-96656 - Plex2Shell](rules/2026/10/CVE-2026-96652_CVE-2026-96654_CVE-2026-96655_CVE-2026-96656%20-%20Plex2Shell) |
 
 ## Validated vulnerabilities without Sigma rules
 
