@@ -1,0 +1,106 @@
+name: Sigma Rule Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validation:
+    name: Rule validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.13"
+      - name: Install dependencies
+        run: pip install -r tests/requirements.txt
+      - name: Lint YAML files
+        run: yamllint --strict .
+      - name: Check repository conventions
+        run: python tests/test_repository.py
+      - name: Check that DIRECTORY.md is up to date
+        run: python tests/generate_directory.py --check
+      - name: Validate Sigma rules
+        run: sigma check --fail-on-error --fail-on-issues --validation-config tests/sigma_cli_conf.yml rules
+
+  simulation-logs:
+    name: Positive tests (simulation logs)
+    runs-on: ubuntu-latest
+    env:
+      RSIGMA_VERSION: "0.31.0"
+      RSIGMA_SHA256: f5bcca611c60134e1e51691674a94207468711eef5e3e0663699086b31c054ad
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.13"
+      - name: Install rsigma
+        run: |
+          curl -fsSL -o rsigma.tar.gz "https://github.com/timescale/rsigma/releases/download/v${RSIGMA_VERSION}/rsigma-x86_64-unknown-linux-gnu.tar.gz"
+          echo "${RSIGMA_SHA256}  rsigma.tar.gz" | sha256sum --check
+          mkdir "$RUNNER_TEMP/rsigma"
+          tar xzf rsigma.tar.gz -C "$RUNNER_TEMP/rsigma"
+          echo "$RUNNER_TEMP/rsigma" >> "$GITHUB_PATH"
+      - name: Match rules against simulation logs
+        run: |
+          pip install PyYAML
+          python tests/test_logs.py
+
+  baseline:
+    name: Negative tests (${{ matrix.baseline }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        baseline:
+          - win7-x86
+          - win10-client
+          - win11-client
+          - win11-client-2023
+          - win2022-evtx
+          - win2022-ad
+          - win2022-0-20348-azure
+    env:
+      BASELINE: ${{ matrix.baseline }}
+      EVTX_BASELINE_VERSION: v0.8.5
+      CHECKER_SHA256: d672e07a516f3f72eaae8244f99fa2c5b133885a4401eb05a272903857d767e2
+      # Commit of SigmaHQ/sigma that provides the log source mapping for evtx-sigma-checker
+      SIGMAHQ_COMMIT: 7421f5e4ffa9edc630c54fcd7dd34c57203ac1c8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Download checker, log source mapping and baseline
+        run: |
+          release="https://github.com/NextronSystems/evtx-baseline/releases/download/${EVTX_BASELINE_VERSION}"
+          cd "$RUNNER_TEMP"
+          curl -fsSLO "$release/evtx-sigma-checker"
+          echo "${CHECKER_SHA256}  evtx-sigma-checker" | sha256sum --check
+          chmod +x evtx-sigma-checker
+          curl -fsSLO "https://raw.githubusercontent.com/SigmaHQ/sigma/${SIGMAHQ_COMMIT}/tests/thor.yml"
+          mkdir baseline
+          curl -fsSL "$release/${BASELINE}.tgz" | tar xz -C baseline
+          count=$(find baseline -name '*.evtx' | wc -l)
+          echo "Found ${count} .evtx files"
+          [ "${count}" -gt 0 ]
+      - name: Match rules against baseline
+        run: |
+          # evtx-sigma-checker cannot load correlation rules, their base rules are tested
+          mkdir "$RUNNER_TEMP/rules"
+          find rules -name '*.yml' ! -name 'correlation_*' -exec cp -t "$RUNNER_TEMP/rules" {} +
+          "$RUNNER_TEMP/evtx-sigma-checker" --log-source "$RUNNER_TEMP/thor.yml" --evtx-path "$RUNNER_TEMP/baseline" --rule-path "$RUNNER_TEMP/rules" > "$RUNNER_TEMP/findings.json"
+          pip install PyYAML
+          python tests/check_baseline.py "$RUNNER_TEMP/findings.json"

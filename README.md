@@ -1,0 +1,109 @@
+# Emerging Threats Sigma Rules
+
+[![Sigma Rule Tests](https://github.com/thomaspatzke/emerging-threats-sigma-rules/actions/workflows/tests.yml/badge.svg)](https://github.com/thomaspatzke/emerging-threats-sigma-rules/actions/workflows/tests.yml)
+[![Sponsor](https://img.shields.io/badge/Sponsor-thomaspatzke-ea4aaa?logo=githubsponsors)](https://github.com/sponsors/thomaspatzke)
+
+AI-generated [Sigma](https://sigmahq.io) rules for vulnerabilities that are currently exploited in the wild, together with the logs they were developed with.
+
+The focus is on **fast releases**. New rules are published as soon as they pass the automated tests, after a shortened, AI-based review. They do not go through the strict human review of the [SigmaHQ rule repository](https://github.com/SigmaHQ/sigma). Selected rules are proposed there later as pull requests.
+
+All covered vulnerabilities are listed in **[DIRECTORY.md](DIRECTORY.md)**.
+
+> [!WARNING]
+> **Use these rules with care.** All rules have the status `experimental`. They were tested against lab logs with little benign activity. There is no baseline of production logs, so the rules are prone to **false positives**. Test them in your own environment before you use them for alerting, and read the [AI Generation Rating](#ai-generation-rating) of a rule to learn about its assumptions and gaps.
+
+## Methodology
+
+1. **Selection.** New entries of the source catalog are checked for vulnerabilities that can probably be reproduced in a lab and leave artifacts in host or application logs.
+2. **Reproduction.** The vulnerable software is installed in a lab with logging enabled, and the vulnerability is exploited there. Depending on the case, this uses a public exploit or one derived from advisories and patches. Where possible, a patched version and benign activity are recorded as well.
+3. **Rule generation.** The logs are searched for artifacts that are characteristic for the exploitation, such as process relationships, command lines, created files or requests. Sigma rules are written for them if SigmaHQ has no matching rule yet.
+4. **Fallback.** If a vulnerability can't be reproduced, or only partly, the rules are based on threat intelligence, such as exploitation reports, or on model knowledge. The rating of each rule shows how much of it comes from which basis.
+5. **Validation.** The rules are tested as described [below](#validation) and then published.
+
+Vulnerabilities without a usable log artifact get no rule and are not listed here.
+
+The process runs automatically for Linux software. Reproductions on Windows are currently started manually.
+
+## Source
+
+Vulnerabilities are currently taken only from the [CISA Known Exploited Vulnerabilities (KEV) catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog).
+
+## Repository layout
+
+```
+rules/<year>/<month>/<vulnerability>/
+├── *.yml                      Sigma rules
+├── AI-Generation-Rating.md    basis, assumptions and gaps of the rules
+├── info.json                  metadata for DIRECTORY.md and expected test results
+└── logs/*.jsonl               logs of the simulation, one JSON object per line
+```
+
+Year and month are those of the addition to the source catalog.
+
+### Logs
+
+The logs contain exploitation and, where recorded, benign activity from the lab. They were converted to JSON with the field names that the rules use, for example `cs-uri-stem` for web server logs or `Image` for process creation events. Keep the following in mind when you use them:
+
+- Large logs are limited to the relevant users, processes or time frames, and events of the lab automation were removed.
+- Exploit payloads are replaced with `REDACTED` where a log would otherwise contain a complete payload for a vulnerability that was fixed only recently.
+- Files with `synthetic` in the name were written by hand, because the exploit was not run. The rating names other artificial events.
+- Files named `linux_auditd_process_creation` contain process creation events that were assembled from the auditd records of an execution, including the parent process.
+
+## AI Generation Rating
+
+Each vulnerability has an `AI-Generation-Rating.md` that describes on which basis its rules were created. Every rule is rated in four categories from `none` over `low`, `medium` and `high` to `full`:
+
+| Category | Meaning |
+|---|---|
+| **Confidence** | How sure the model is that the rule works. `full`: tested against real logs of the reproduced activity. `high`: based on threat intelligence that contains log examples or a precise technical description. `medium`: events were derived from technical details in threat intelligence and assumptions were necessary, which can cause inaccuracies. |
+| **Simulation** | How much of the rule is based on logs from a simulated exploitation. `full`: the rule is based completely on such logs. |
+| **Threat intel** | How much of the rule is based on threat intelligence. |
+| **Model knowledge** | How much of the rule is based on knowledge of the AI model that is not backed by logs or threat intelligence. |
+
+`full` confidence does not mean that a rule is free of false positives or covers every variant of an exploit. The notes below the table list uncertainties, assumptions, untested variants and known gaps of each rule.
+
+## Validation
+
+The following tests run for every change:
+
+| Test | Description |
+|---|---|
+| **Rule validation** | `sigma check` with all pySigma validators including the extended [SigmaHQ validators](https://github.com/SigmaHQ/pySigma-validators-sigmaHQ), in the same configuration as the SigmaHQ repository, plus YAML linting and checks of the repository conventions. |
+| **Positive tests** | Every rule is matched with [rsigma](https://github.com/timescale/rsigma) against all logs of its vulnerability. The number of matches must be exactly the one given in `info.json`. |
+| **Negative tests** | The rules are matched against the Windows logs of the [evtx-baseline](https://github.com/NextronSystems/evtx-baseline) project and must not match, as in the SigmaHQ repository. |
+
+The baseline contains only Windows event logs. **Rules for Linux, web server and application logs therefore have no negative test** apart from the benign events in the simulation logs.
+
+To run the tests locally, install rsigma and then:
+
+```sh
+pip install -r tests/requirements.txt
+python tests/test_repository.py
+sigma check --fail-on-error --fail-on-issues --validation-config tests/sigma_cli_conf.yml rules
+python tests/test_logs.py                     # or: python tests/test_logs.py CVE-2026-61500
+python tests/generate_directory.py            # updates DIRECTORY.md
+```
+
+## Tools, infrastructure and models
+
+| | |
+|---|---|
+| **AI models** | Anthropic Claude. The rules published so far were generated mainly with Claude Mythos 5.2. This repository and its tests were built with Claude Opus 5.6. |
+| **AI environment** | [Claude Code](https://claude.com/claude-code) |
+| **Linux lab** | Claude cloud environment (Ubuntu container), with vulnerable software installed directly or in Docker |
+| **Windows lab** | Own Windows 11 virtual machine |
+| **Linux logging** | [Sysmon for Linux](https://github.com/microsoft/SysmonForLinux), auditd, web server and application logs |
+| **Windows logging** | [Sysmon](https://learn.microsoft.com/sysinternals/downloads/sysmon), Windows process creation auditing, event logs, IIS logs |
+| **Rule tests** | [rsigma](https://github.com/timescale/rsigma), [Sigma CLI](https://github.com/SigmaHQ/sigma-cli) with [pySigma](https://github.com/SigmaHQ/pySigma), [evtx-baseline](https://github.com/NextronSystems/evtx-baseline) |
+
+## Feedback
+
+Reports about false positives, missed exploit variants and errors are welcome as [issues](https://github.com/thomaspatzke/emerging-threats-sigma-rules/issues).
+
+## Support
+
+If these rules are useful to you, you can support this work via [GitHub Sponsors](https://github.com/sponsors/thomaspatzke).
+
+## License
+
+All contents of this repository, including rules and logs, are licensed under the [MIT License](LICENSE).

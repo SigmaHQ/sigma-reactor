@@ -1,0 +1,12 @@
+# Same validator selection as in the SigmaHQ/sigma repository
+validators:
+    - all
+    - -tlptag
+    - -tlpv1_tag
+    - -sigmahq_fieldname_cast
+    - -sigmahq_logsource_unknown
+    - -sigmahq_ofselection_condition
+    - -sigmahq_sysmon_missing_eventid
+exclusions:
+    # The escaped question mark in the IIS log field is intended
+    3d0b6a52-7c1e-4e0f-9a57-52b8d0c4f1ae: escaped_wildcard

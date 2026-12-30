@@ -1,0 +1,5 @@
+PyYAML
+yamllint
+pysigma
+sigma-cli
+pySigma-validators-sigmahq==0.21.*
