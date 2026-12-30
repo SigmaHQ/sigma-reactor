@@ -66,5 +66,21 @@ for directory in vulnerabilities():
                     error(path, f"line {number}: {e}")
                     break
 
+no_rules_path = ROOT / "no-rules.json"
+covered = {cve for directory in vulnerabilities() for cve in re.findall(r"CVE-\d{4}-\d+", directory.name)}
+seen = set()
+for entry in load(no_rules_path):
+    name = entry.get("name")
+    for field in ("name", "date_validated", "product", "sources", "reason"):
+        if not entry.get(field):
+            error(no_rules_path, f"{name}: field '{field}' is missing or empty")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(entry.get("date_validated"))):
+        error(no_rules_path, f"{name}: date_validated must be YYYY-MM-DD")
+    if name in covered:
+        error(no_rules_path, f"{name}: has rules, remove the entry")
+    if name in seen:
+        error(no_rules_path, f"{name}: duplicate entry")
+    seen.add(name)
+
 print("\n".join(errors) or f"{len(ids)} rules in {len(vulnerabilities())} directories checked, no errors.")
 sys.exit(bool(errors))

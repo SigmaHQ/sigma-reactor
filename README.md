@@ -7,7 +7,8 @@ AI-generated [Sigma](https://sigmahq.io) rules for vulnerabilities that are curr
 
 The focus is on **fast releases**. New rules are published as soon as they pass the automated tests, after a shortened, AI-based review. They do not go through the strict human review of the [SigmaHQ rule repository](https://github.com/SigmaHQ/sigma). Selected rules are proposed there later as pull requests.
 
-All covered vulnerabilities are listed in **[DIRECTORY.md](DIRECTORY.md)**.
+All covered vulnerabilities are listed in **[DIRECTORY.md](DIRECTORY.md)**, together with the vulnerabilities
+that were validated without resulting in a rule.
 
 > [!WARNING]
 > **Use these rules with care.** All rules have the status `experimental`. They were tested against lab logs with little benign activity. There is no baseline of production logs, so the rules are prone to **false positives**. Test them in your own environment before you use them for alerting, and read the [AI Generation Rating](#ai-generation-rating) of a rule to learn about its assumptions and gaps.
@@ -20,7 +21,8 @@ All covered vulnerabilities are listed in **[DIRECTORY.md](DIRECTORY.md)**.
 4. **Fallback.** If a vulnerability can't be reproduced, or only partly, the rules are based on threat intelligence, such as exploitation reports, or on model knowledge. The rating of each rule shows how much of it comes from which basis.
 5. **Validation.** The rules are tested as described [below](#validation) and then published.
 
-Vulnerabilities without a usable log artifact get no rule and are not listed here.
+Vulnerabilities without a usable log artifact get no rule. They are listed with the reason in the second table
+of [DIRECTORY.md](DIRECTORY.md), which is generated from `no-rules.json`.
 
 The process runs automatically for Linux software. Reproductions on Windows are currently started manually.
 

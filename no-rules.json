@@ -1,0 +1,194 @@
+[
+  {
+    "name": "CVE-2026-149358",
+    "date_validated": "2026-12-30",
+    "product": "CAREL / boss Supervisors",
+    "sources": [
+      {
+        "name": "CISA KEV",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-149358"
+      }
+    ],
+    "reason": "Not reproduced: ICS appliance that is not available for a lab setup."
+  },
+  {
+    "name": "CVE-2026-152654",
+    "date_validated": "2026-12-29",
+    "product": "SonicWall / SMA1000 Appliances",
+    "sources": [
+      {
+        "name": "CISA KEV",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-152654"
+      }
+    ],
+    "reason": "Not reproduced: appliance that is not available for a lab setup."
+  },
+  {
+    "name": "CVE-2026-155261",
+    "date_validated": "2026-12-29",
+    "product": "Rocket Software / Rocket Terminal Emulator Web Edition",
+    "sources": [
+      {
+        "name": "CISA KEV",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-155261"
+      }
+    ],
+    "reason": "Not reproduced: commercial software. The flaw only proxies TCP connections via WebSocket, no host artifacts are expected."
+  },
+  {
+    "name": "CVE-2026-123158",
+    "date_validated": "2026-12-26",
+    "product": "OpenBSD / OpenSSH",
+    "sources": [
+      {
+        "name": "CISA KEV",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-123158"
+      }
+    ],
+    "reason": "Reproduced: in the sshd, Sysmon and auditd logs the exploit is indistinguishable from a regular password login after a mistyped password."
+  },
+  {
+    "name": "CVE-2026-154269",
+    "date_validated": "2026-12-26",
+    "product": "Drupal / Core (JSON:API)",
+    "sources": [
+      {
+        "name": "CISA KEV",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-154269"
+      }
+    ],
+    "reason": "Not reproduced: information disclosure only, no process or file artifacts are expected."
+  },
+  {
+    "name": "CVE-2026-145705",
+    "date_validated": "2026-12-26",
+    "product": "Microsoft / Windows (HTTP.sys)",
+    "sources": [
+      {
+        "name": "CISA KEV",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-145705"
+      }
+    ],
+    "reason": "Not reproduced: memory disclosure only, no characteristic log artifacts are expected."
+  },
+  {
+    "name": "CVE-2026-52910",
+    "date_validated": "2026-12-26",
+    "product": "Linux / Kernel (BPF)",
+    "sources": [
+      {
+        "name": "CISA KEV",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-52910"
+      }
+    ],
+    "reason": "Not reproduced: race condition that requires a matching vulnerable kernel, hardly any characteristic log artifacts are expected."
+  },
+  {
+    "name": "CVE-2026-133469",
+    "date_validated": "2026-12-26",
+    "product": "Vates / Xen Orchestra",
+    "sources": [
+      {
+        "name": "CISA KEV",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133469"
+      }
+    ],
+    "reason": "Not reproduced: deferred, few host artifacts are expected from the authentication bypass."
+  },
+  {
+    "name": "CVE-2026-90436",
+    "date_validated": "2026-12-26",
+    "product": "Apache / Axis",
+    "sources": [
+      {
+        "name": "CISA KEV",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-90436"
+      }
+    ],
+    "reason": "Not reproduced: deferred, exploitation depends on a suitable target application."
+  },
+  {
+    "name": "CVE-2026-156441",
+    "date_validated": "2026-12-26",
+    "product": "Quantum / CatDV Server",
+    "sources": [
+      {
+        "name": "CISA KEV",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-156441"
+      }
+    ],
+    "reason": "Windows lab analysis pending"
+  },
+  {
+    "name": "CVE-2026-156442",
+    "date_validated": "2026-12-26",
+    "product": "Quantum / CatDV Server",
+    "sources": [
+      {
+        "name": "CISA KEV",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-156442"
+      }
+    ],
+    "reason": "Windows lab analysis pending"
+  },
+  {
+    "name": "CVE-2026-58072",
+    "date_validated": "2026-12-26",
+    "product": "Veeam / Service Provider Console",
+    "sources": [
+      {
+        "name": "CISA KEV",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-58072"
+      }
+    ],
+    "reason": "Windows lab analysis pending"
+  },
+  {
+    "name": "CVE-2026-58073",
+    "date_validated": "2026-12-26",
+    "product": "Veeam / Service Provider Console",
+    "sources": [
+      {
+        "name": "CISA KEV",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-58073"
+      }
+    ],
+    "reason": "Windows lab analysis pending"
+  },
+  {
+    "name": "CVE-2026-86934",
+    "date_validated": "2026-12-26",
+    "product": "Claris / FileMaker Server",
+    "sources": [
+      {
+        "name": "CISA KEV",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-86934"
+      }
+    ],
+    "reason": "Windows lab analysis pending"
+  },
+  {
+    "name": "CVE-2026-131914",
+    "date_validated": "2026-12-26",
+    "product": "Idunno / AntiCsrf",
+    "sources": [
+      {
+        "name": "CISA KEV",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-131914"
+      }
+    ],
+    "reason": "Windows lab analysis pending"
+  },
+  {
+    "name": "CVE-2026-124194",
+    "date_validated": "2026-12-26",
+    "product": "Microsoft / Office Outlook",
+    "sources": [
+      {
+        "name": "CISA KEV",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-124194"
+      }
+    ],
+    "reason": "Windows lab analysis pending"
+  }
+]
