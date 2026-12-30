@@ -1,14 +1,26 @@
 # Sigma Reactor
 
-AI-generated [Sigma](https://sigmahq.io) rules for vulnerabilities that are currently exploited in the wild, together with the logs they were developed with.
+**Exploit in. Tested Sigma rules out.**
 
-The focus is on **fast releases**. New rules are published as soon as they pass the automated tests, after a shortened, AI-based review. They do not go through the strict human review of the [SigmaHQ rule repository](https://github.com/SigmaHQ/sigma). Selected rules are proposed there later as pull requests.
+Sigma Reactor is a fast breeder for [Sigma](https://sigmahq.io) rules. It takes
+vulnerabilities from the [CISA KEV catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
+that are likely to leave traces in logs. An AI agent installs the vulnerable
+software in a lab, exploits it, records the logs and writes rules for what it
+finds. Where possible, the patched version is tested as well.
 
-All covered vulnerabilities are listed in **[DIRECTORY.md](DIRECTORY.md)**, together with the vulnerabilities
-that were validated without resulting in a rule.
+If a vulnerability can't be fully reproduced, the rules are based on threat
+intelligence or model knowledge instead. The [AI Generation Rating](#ai-generation-rating)
+of each rule shows its basis, assumptions and known gaps.
+
+Every rule must match at least one log published next to it. This repository
+contains the rules, logs, ratings and tests. [DIRECTORY.md](DIRECTORY.md) lists
+all covered vulnerabilities, and those that did not result in a rule.
 
 > [!WARNING]
-> **Use these rules with care.** All rules have the status `experimental`. They were tested against lab logs with little benign activity. There is no baseline of production logs, so the rules are prone to **false positives**. Test them in your own environment before you use them for alerting, and read the [AI Generation Rating](#ai-generation-rating) of a rule to learn about its assumptions and gaps.
+> Speed comes first. All rules are `experimental` and get a shortened, AI-based
+> review instead of the strict human review of SigmaHQ. They were tested against
+> lab logs with little benign activity, so expect **false positives**. Test them
+> in your own environment before you use them for alerting.
 
 ## Methodology
 
@@ -16,7 +28,7 @@ that were validated without resulting in a rule.
 2. **Reproduction.** The vulnerable software is installed in a lab with logging enabled, and the vulnerability is exploited there. Depending on the case, this uses a public exploit or one derived from advisories and patches. Where possible, a patched version and benign activity are recorded as well.
 3. **Rule generation.** The logs are searched for artifacts that are characteristic for the exploitation, such as process relationships, command lines, created files or requests. Sigma rules are written for them if SigmaHQ has no matching rule yet.
 4. **Fallback.** If a vulnerability can't be reproduced, or only partly, the rules are based on threat intelligence, such as exploitation reports, or on model knowledge. The rating of each rule shows how much of it comes from which basis.
-5. **Validation.** The rules are tested as described [below](#validation) and then published.
+5. **Validation.** The rules are tested as described [below](#validation) and then published. Selected rules are proposed to the [SigmaHQ rule repository](https://github.com/SigmaHQ/sigma) later as pull requests.
 
 Vulnerabilities without a usable log artifact get no rule. They are listed with the reason in the second table
 of [DIRECTORY.md](DIRECTORY.md), which is generated from `no-rules.json`.
