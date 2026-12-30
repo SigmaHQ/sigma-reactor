@@ -1,12 +1,27 @@
-# Sigma Reactor
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
+    <img src="assets/logo-light.png" alt="Sigma Reactor" width="520">
+  </picture>
+</h1>
 
-**Exploit in. Tested Sigma rules out.**
+<p align="center"><strong>Exploit in. Tested Sigma rules out.</strong></p>
 
-Sigma Reactor is a fast breeder for [Sigma](https://sigmahq.io) rules. It takes
-vulnerabilities from the [CISA KEV catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
-that are likely to leave traces in logs. An AI agent installs the vulnerable
-software in a lab, exploits it, records the logs and writes rules for what it
-finds. Where possible, the patched version is tested as well.
+<p align="center">
+  <a href="DIRECTORY.md">Covered vulnerabilities</a> ·
+  <a href="#methodology">How it works</a> ·
+  <a href="#validation">Validation</a> ·
+  <a href="#feedback">Feedback</a> ·
+  <a href="#support">Support</a>
+</p>
+
+Sigma Reactor is a fast breeder for [Sigma](https://sigmahq.io) rules. It is
+built to turn news of a vulnerability into tested detection coverage quickly,
+whether that news is a catalog entry, a vendor advisory, a blog post or a tweet.
+
+An AI agent installs the vulnerable software in a lab, exploits it, records the
+logs and writes rules for what it finds. Where possible, the patched version is
+tested as well.
 
 If a vulnerability can't be fully reproduced, the rules are based on threat
 intelligence or model knowledge instead. The [AI Generation Rating](#ai-generation-rating)
