@@ -11,6 +11,7 @@
   <a href="DIRECTORY.md">Covered vulnerabilities</a> ·
   <a href="#methodology">How it works</a> ·
   <a href="#validation">Validation</a> ·
+  <a href="#contributing">Contributing</a> ·
   <a href="#feedback">Feedback</a> ·
   <a href="#support">Support</a>
 </p>
@@ -121,6 +122,25 @@ python tests/generate_directory.py            # updates DIRECTORY.md
 | **Linux logging** | [Sysmon for Linux](https://github.com/microsoft/SysmonForLinux), auditd, web server and application logs |
 | **Windows logging** | [Sysmon](https://learn.microsoft.com/sysinternals/downloads/sysmon), Windows process creation auditing, event logs, IIS logs |
 | **Rule tests** | [rsigma](https://github.com/timescale/rsigma), [Sigma CLI](https://github.com/SigmaHQ/sigma-cli) with [pySigma](https://github.com/SigmaHQ/pySigma), [evtx-baseline](https://github.com/NextronSystems/evtx-baseline) |
+
+## Contributing
+
+Everyone can contribute rules with a pull request. Please check first that neither this repository nor [SigmaHQ](https://github.com/SigmaHQ/sigma) has a matching rule.
+
+A pull request adds a directory `rules/<year>/<month>/<vulnerability>/` with these files:
+
+| File | Content |
+|---|---|
+| `*.yml` | Sigma rules with `status: experimental` and `(AI assisted)` in the `author` field. |
+| `logs/*.jsonl` | Logs of the exploitation, one JSON object per line. Every rule must match at least one of them. Logs of benign activity and of a patched version are useful, too. |
+| `AI-Generation-Rating.md` | The [rating](#ai-generation-rating) of every rule with its assumptions and known gaps. |
+| `info.json` | Name, product, source and date of the vulnerability, and the expected number of matches for each rule and log file. |
+
+An existing directory, for example [CVE-2026-136858](rules/2026/12/CVE-2026-136858), is a good template. Run `python tests/generate_directory.py` afterwards to update [DIRECTORY.md](DIRECTORY.md).
+
+The tests described under [Validation](#validation) run for every pull request. You can run them locally before you submit it.
+
+Pull requests are public. Only add logs that you are allowed to publish, and remove credentials and confidential or personal data first. Replace complete exploit payloads with `REDACTED` if the vulnerability was fixed only recently.
 
 ## Feedback
 
