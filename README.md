@@ -104,7 +104,13 @@ Reports about false positives, missed exploit variants and errors are welcome as
 
 ## Support
 
-If these rules are useful to you, you can support this work via [GitHub Sponsors](https://github.com/sponsors/thomaspatzke).
+There are several ways to support this project:
+
+- **Lab environments.** Many exploited vulnerabilities affect appliances and proprietary software that can't be obtained freely, so they can't be reproduced here. Access to a lab environment, a test license or an installation image of a vulnerable version helps to close these gaps. The second table in [DIRECTORY.md](DIRECTORY.md#validated-vulnerabilities-without-sigma-rules) shows which vulnerabilities currently have no rules and why.
+- **Logs.** Logs of exploitation activity, from a lab or a real incident, make it possible to create or improve rules without a reproduction. Logs of benign activity help to find false positives.
+- **Sponsoring.** If these rules are useful to you, you can support this work financially via [GitHub Sponsors](https://github.com/sponsors/thomaspatzke).
+
+To offer a lab environment or logs, please open an [issue](https://github.com/thomaspatzke/emerging-threats-sigma-rules/issues) that describes what you can provide. Issues are public: do not post credentials, access details or logs with confidential or personal data there. Only provide environments and logs that you are allowed to share, and mention if logs must not be published in this repository.
 
 ## License
 
