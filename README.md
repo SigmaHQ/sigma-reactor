@@ -37,6 +37,12 @@ all covered vulnerabilities, and those that did not result in a rule.
 > lab logs with little benign activity, so expect **false positives**. Test them
 > in your own environment before you use them for alerting.
 
+## At a glance
+
+<p align="center">
+  <img src="assets/infographic.webp" alt="Infographic about Sigma Reactor: why it exists next to the SigmaHQ main repository, the steps the AI agent follows from research to tested and rated rules, what the repository contains, and how to create, use and share rules." width="800">
+</p>
+
 ## Methodology
 
 1. **Selection.** New entries of the source catalog are checked for vulnerabilities that can probably be reproduced in a lab and leave artifacts in host or application logs.
