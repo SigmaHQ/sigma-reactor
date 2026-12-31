@@ -45,6 +45,10 @@ and rules may follow.
 
 | Date of validation | Vendor/Product | Source | Reason |
 |---|---|---|---|
+| 2026-12-31 | Trellix / Trellix HX Console | [CISA KEV: CVE-2026-107101](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-107101) | Not reproduced: appliance that is not available for a lab setup. |
+| 2026-12-31 | Trellix / Trellix HX Console | [CISA KEV: CVE-2026-107105](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-107105) | Not reproduced: appliance that is not available for a lab setup. |
+| 2026-12-31 | Trellix / Trellix HX Console | [CISA KEV: CVE-2026-13403](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-13403) | Not reproduced: appliance that is not available for a lab setup. |
+| 2026-12-31 | Broadcom / VMware vCenter | [CISA KEV: CVE-2026-149566](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-149566) | Not reproduced: licensed virtual appliance that is not available for a lab setup. |
 | 2026-12-30 | CAREL / boss Supervisors | [CISA KEV: CVE-2026-149358](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-149358) | Not reproduced: ICS appliance that is not available for a lab setup. |
 | 2026-12-29 | SonicWall / SMA1000 Appliances | [CISA KEV: CVE-2026-152654](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-152654) | Not reproduced: appliance that is not available for a lab setup. |
 | 2026-12-29 | Rocket Software / Rocket Terminal Emulator Web Edition | [CISA KEV: CVE-2026-155261](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-155261) | Not reproduced: commercial software. The flaw only proxies TCP connections via WebSocket, no host artifacts are expected. |
