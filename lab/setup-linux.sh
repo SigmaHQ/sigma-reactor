@@ -1,6 +1,9 @@
 #!/bin/bash
 # Linux lab for reproducing exploits: Sysmon for Linux, auditd, rsigma, Sigma tooling.
-# For Ubuntu, also in containers without systemd. Run once as root.
+# Written for the Claude Code cloud environment (Ubuntu container, root, no systemd),
+# where it can be used as setup script of the environment. Run once as root.
+# On other systems use it as reference: with systemd, start the services with
+# systemctl instead of lab-start.
 # No daemons are started here. Run `lab-start` at the beginning of a session.
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive

@@ -26,7 +26,7 @@ Instructions of the person you work for take precedence over this file.
 
 Logging must work before the vulnerable software is installed, and you must have verified that events are written.
 
-- **Linux:** Sysmon for Linux and auditd. [lab/setup-linux.sh](lab/setup-linux.sh) installs them together with rsigma and the Sigma tooling on Ubuntu, also in containers without systemd. Run it once as root, then run `lab-start` in every session and continue only when its self-test reports that Sysmon and auditd events are written.
+- **Linux:** Sysmon for Linux and auditd. [lab/setup-linux.sh](lab/setup-linux.sh) installs them together with rsigma and the Sigma tooling. Run it once as root, then run `lab-start` in every session and continue only when its self-test reports that Sysmon and auditd events are written. The script was written for the Claude Code cloud environment (Ubuntu container, root, no systemd), where it can be used as setup script of the environment. On other systems use it as reference and adapt it, for example start the services with systemd.
 - **Windows:** Sysmon and Windows process creation auditing (event 4688 with command line). Collect further logs that fit the product, such as the Application log or IIS logs.
 - Enable the logs of the product itself as well: web server access and error logs, application logs.
 
@@ -138,7 +138,7 @@ If you are asked to check the source catalog for new entries (the CISA KEV catal
 
 ## Tests
 
-All tests must pass before changes are pushed. CI runs them again, see [.github/workflows/tests.yml](.github/workflows/tests.yml).
+All tests must pass before a pull request is opened. CI runs them again, see [.github/workflows/tests.yml](.github/workflows/tests.yml).
 
 ```sh
 pip install -r tests/requirements.txt
@@ -158,11 +158,12 @@ python tests/test_logs.py CVE-2026-12345      # without argument: all vulnerabil
 
 ## Publishing
 
-- Work on the current `main`: fetch before you start and before you push.
+- Start from the current `main`: fetch before you create the branch.
 - Small commits with an English message that names the vulnerability, for example `Add Collabora CODE rules for CVE-2026-110447`.
-- Maintainers with push access publish finished rules directly on `main` once all tests pass. Everyone else opens a pull request. If you don't know which applies to you, open a pull request.
-- If a push is rejected, fetch, rebase, regenerate `DIRECTORY.md` and push again. Never force-push `main`.
-- Check the CI run after the push and fix failures right away.
+- Publish every change as a pull request against `main`, from a branch. Never push to `main` directly, also not with push access.
+- One pull request per vulnerability. Describe briefly how it was reproduced and which rules it adds, the details are in the rating.
+- If `main` moved in the meantime, merge or rebase, regenerate `DIRECTORY.md` and push the branch again.
+- Check the CI run of the pull request and fix failures right away. Merging is up to the maintainers.
 - Don't use absolute links to this repository in files, use relative links.
 
 ### Pull requests to SigmaHQ/sigma
@@ -176,7 +177,7 @@ Rules are proposed to [SigmaHQ/sigma](https://github.com/SigmaHQ/sigma) only if 
 
 ## Lab notes
 
-Experience from the Linux lab (Ubuntu container without systemd):
+Experience from the Linux lab in the Claude Code cloud environment (Ubuntu container without systemd). Most of it applies to Sysmon for Linux and auditd in general:
 
 - Sysmon for Linux writes its events as XML to `/var/log/syslog`, auditd to `/var/log/audit/audit.log`. Both must be converted to JSONL for the tests.
 - Sysmon mostly truncates `ParentCommandLine` to the first argument. Don't build rules on it.
