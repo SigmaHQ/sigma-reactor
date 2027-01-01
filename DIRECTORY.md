@@ -46,6 +46,7 @@ and rules may follow.
 
 | Date of validation | Vendor/Product | Source | Reason |
 |---|---|---|---|
+| 2027-01-01 | Halo Service Solutions / HaloPSA | [CISA KEV: CVE-2026-160777](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-160777) | Not reproduced: licensed commercial software without a freely available on-premises installer. |
 | 2026-12-31 | Trellix / Trellix HX Console | [CISA KEV: CVE-2026-107101](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-107101) | Not reproduced: appliance that is not available for a lab setup. |
 | 2026-12-31 | Trellix / Trellix HX Console | [CISA KEV: CVE-2026-107105](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-107105) | Not reproduced: appliance that is not available for a lab setup. |
 | 2026-12-31 | Trellix / Trellix HX Console | [CISA KEV: CVE-2026-13403](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-13403) | Not reproduced: appliance that is not available for a lab setup. |
