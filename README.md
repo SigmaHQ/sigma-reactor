@@ -53,7 +53,7 @@ The process runs automatically for Linux software. Reproductions on Windows are 
 
 ## Source
 
-Vulnerabilities are currently taken only from the [CISA Known Exploited Vulnerabilities (KEV) catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog).
+Vulnerabilities are currently taken only from the [CISA Known Exploited Vulnerabilities (KEV) catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog). Contributions from other sources are [welcome](#contributing).
 
 ## Repository layout
 
@@ -125,9 +125,21 @@ python tests/generate_directory.py            # updates DIRECTORY.md
 
 ## Contributing
 
-Everyone can contribute rules with a pull request. Please check first that neither this repository nor [SigmaHQ](https://github.com/SigmaHQ/sigma) has a matching rule.
+Everyone can contribute rules with a pull request. Sources other than the CISA KEV catalog are welcome, and so are products that are not covered yet.
 
-A pull request adds a directory `rules/<year>/<month>/<vulnerability>/` with these files:
+Please use the instructions for AI agents in [AGENTS.md](AGENTS.md). They describe the whole process, from the lab to the pull request. Claude Code reads them automatically. [lab/setup-linux.sh](lab/setup-linux.sh) installs the logging and test tools for a Linux lab.
+
+### Where help is needed most
+
+The agent behind this repository currently covers only open source and other freely available software. If you have a lab with products such as Citrix or Microsoft Exchange that can be used for this purpose, that would be a huge win. You can run your own agent there or offer access to the lab, see [Support](#support).
+
+### Coordination
+
+It makes little sense if several agents cover the same source and the same products. Before you let an agent work autonomously, please suggest in a [discussion](../../discussions) or an [issue](../../issues) which source and products it should cover.
+
+### Pull requests
+
+Please check first that neither this repository, its open [pull requests](../../pulls) nor [SigmaHQ](https://github.com/SigmaHQ/sigma) already has a matching rule. Open one pull request per vulnerability. It adds a directory `rules/<year>/<month>/<vulnerability>/` with these files:
 
 | File | Content |
 |---|---|
@@ -136,9 +148,9 @@ A pull request adds a directory `rules/<year>/<month>/<vulnerability>/` with the
 | `AI-Generation-Rating.md` | The [rating](#ai-generation-rating) of every rule with its assumptions and known gaps. |
 | `info.json` | Name, product, source and date of the vulnerability, and the expected number of matches for each rule and log file. |
 
-An existing directory, for example [CVE-2026-136858](rules/2026/12/CVE-2026-136858), is a good template. Run `python tests/generate_directory.py` afterwards to update [DIRECTORY.md](DIRECTORY.md).
+An existing directory, for example [CVE-2026-110447](rules/2026/10/CVE-2026-110447), is a good template. Run `python tests/generate_directory.py` afterwards to update [DIRECTORY.md](DIRECTORY.md).
 
-The tests described under [Validation](#validation) run for every pull request. You can run them locally before you submit it.
+The tests described under [Validation](#validation) run for every pull request. Please run them locally before you submit it.
 
 Pull requests are public. Only add logs that you are allowed to publish, and remove credentials and confidential or personal data first. Replace complete exploit payloads with `REDACTED` if the vulnerability was fixed only recently.
 
