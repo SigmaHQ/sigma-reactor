@@ -41,7 +41,7 @@ all covered vulnerabilities, and those that did not result in a rule.
 ## At a glance
 
 <p align="center">
-  <img src="assets/infographic.webp" alt="Infographic about Sigma Reactor: why it exists next to the SigmaHQ main repository, the steps the AI agent follows from research to tested and rated rules, what the repository contains, and how to create, use and share rules." width="800">
+  <img src="assets/infographic.webp" alt="Infographic about Sigma Reactor: why it exists next to the SigmaHQ main repository, the steps an AI agent follows with the instructions in AGENTS.md, from research to tested and rated rules, what the repository contains, and how to create, use and share rules." width="800">
 </p>
 
 ## Methodology
