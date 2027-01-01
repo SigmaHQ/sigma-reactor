@@ -11,6 +11,7 @@
   <a href="DIRECTORY.md">Covered vulnerabilities</a> ·
   <a href="#methodology">How it works</a> ·
   <a href="#validation">Validation</a> ·
+  <a href="#contributing">Contributing</a> ·
   <a href="#feedback">Feedback</a> ·
   <a href="#support">Support</a>
 </p>
@@ -58,7 +59,7 @@ The process runs automatically for Linux software. Reproductions on Windows are 
 
 ## Source
 
-Vulnerabilities are currently taken only from the [CISA Known Exploited Vulnerabilities (KEV) catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog).
+Vulnerabilities are currently taken only from the [CISA Known Exploited Vulnerabilities (KEV) catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog). Contributions from other sources are [welcome](#contributing).
 
 ## Repository layout
 
@@ -127,6 +128,37 @@ python tests/generate_directory.py            # updates DIRECTORY.md
 | **Linux logging** | [Sysmon for Linux](https://github.com/microsoft/SysmonForLinux), auditd, web server and application logs |
 | **Windows logging** | [Sysmon](https://learn.microsoft.com/sysinternals/downloads/sysmon), Windows process creation auditing, event logs, IIS logs |
 | **Rule tests** | [rsigma](https://github.com/timescale/rsigma), [Sigma CLI](https://github.com/SigmaHQ/sigma-cli) with [pySigma](https://github.com/SigmaHQ/pySigma), [evtx-baseline](https://github.com/NextronSystems/evtx-baseline) |
+
+## Contributing
+
+Everyone can contribute rules with a pull request. Sources other than the CISA KEV catalog are welcome, and so are products that are not covered yet.
+
+Please use the instructions for AI agents in [AGENTS.md](AGENTS.md). They describe the whole process, from the lab to the pull request. Claude Code reads them automatically. [lab/setup-linux.sh](lab/setup-linux.sh) installs the logging and test tools for a Linux lab.
+
+### Where help is needed most
+
+The agent behind this repository currently covers only open source and other freely available software. If you have a lab with products such as Citrix or Microsoft Exchange that can be used for this purpose, that would be a huge win. You can run your own agent there or offer access to the lab, see [Support](#support).
+
+### Coordination
+
+It makes little sense if several agents cover the same source and the same products. Before you let an agent work autonomously, please suggest in a [discussion](../../discussions) or an [issue](../../issues) which source and products it should cover.
+
+### Pull requests
+
+Please check first that neither this repository, its open [pull requests](../../pulls) nor [SigmaHQ](https://github.com/SigmaHQ/sigma) already has a matching rule. Open one pull request per vulnerability. It adds a directory `rules/<year>/<month>/<vulnerability>/` with these files:
+
+| File | Content |
+|---|---|
+| `*.yml` | Sigma rules with `status: experimental` and `(AI assisted)` in the `author` field. |
+| `logs/*.jsonl` | Logs of the exploitation, one JSON object per line. Every rule must match at least one of them. Logs of benign activity and of a patched version are useful, too. |
+| `AI-Generation-Rating.md` | The [rating](#ai-generation-rating) of every rule with its assumptions and known gaps. |
+| `info.json` | Name, product, source and date of the vulnerability, and the expected number of matches for each rule and log file. |
+
+An existing directory, for example [CVE-2026-110447](rules/2026/10/CVE-2026-110447), is a good template. Run `python tests/generate_directory.py` afterwards to update [DIRECTORY.md](DIRECTORY.md).
+
+The tests described under [Validation](#validation) run for every pull request. Please run them locally before you submit it.
+
+Pull requests are public. Only add logs that you are allowed to publish, and remove credentials and confidential or personal data first. Replace complete exploit payloads with `REDACTED` if the vulnerability was fixed only recently.
 
 ## Feedback
 

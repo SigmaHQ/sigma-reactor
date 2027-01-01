@@ -1,5 +1,65 @@
 [
   {
+    "name": "CVE-2026-160777",
+    "date_validated": "2027-01-01",
+    "product": "Halo Service Solutions / HaloPSA",
+    "sources": [
+      {
+        "name": "CISA KEV",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-160777"
+      }
+    ],
+    "reason": "Not reproduced: licensed commercial software without a freely available on-premises installer."
+  },
+  {
+    "name": "CVE-2026-107101",
+    "date_validated": "2026-12-31",
+    "product": "Trellix / Trellix HX Console",
+    "sources": [
+      {
+        "name": "CISA KEV",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-107101"
+      }
+    ],
+    "reason": "Not reproduced: appliance that is not available for a lab setup."
+  },
+  {
+    "name": "CVE-2026-107105",
+    "date_validated": "2026-12-31",
+    "product": "Trellix / Trellix HX Console",
+    "sources": [
+      {
+        "name": "CISA KEV",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-107105"
+      }
+    ],
+    "reason": "Not reproduced: appliance that is not available for a lab setup."
+  },
+  {
+    "name": "CVE-2026-13403",
+    "date_validated": "2026-12-31",
+    "product": "Trellix / Trellix HX Console",
+    "sources": [
+      {
+        "name": "CISA KEV",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-13403"
+      }
+    ],
+    "reason": "Not reproduced: appliance that is not available for a lab setup."
+  },
+  {
+    "name": "CVE-2026-149566",
+    "date_validated": "2026-12-31",
+    "product": "Broadcom / VMware vCenter",
+    "sources": [
+      {
+        "name": "CISA KEV",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-149566"
+      }
+    ],
+    "reason": "Not reproduced: licensed virtual appliance that is not available for a lab setup."
+  },
+  {
     "name": "CVE-2026-149358",
     "date_validated": "2026-12-30",
     "product": "CAREL / boss Supervisors",
