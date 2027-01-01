@@ -11,6 +11,7 @@ All vulnerabilities covered by this repository, most recent first.
 
 | Date added | Vendor / Product | Source | Vulnerability |
 |---|---|---|---|
+| 2026-12-30 | PaperCut / PaperCut NG/MF | [CISA KEV CVE-2026-94182](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-94182)<br>[CISA KEV CVE-2026-160616](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-160616)<br>[CISA KEV CVE-2026-160618](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-160618)<br>[CISA KEV CVE-2026-160619](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-160619) | [CVE-2026-94182, CVE-2026-160616, CVE-2026-160618, CVE-2026-160619](rules/2026/12/CVE-2026-94182_CVE-2026-160616_CVE-2026-160618_CVE-2026-160619) |
 | 2026-12-29 | Teclib / GLPI | [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-15175) | [CVE-2020-15175](rules/2026/12/CVE-2020-15175) |
 | 2026-12-29 | Validator.nu / Nu Html Checker (vnu.jar) | [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-161211) | [CVE-2026-161211](rules/2026/12/CVE-2026-161211) |
 | 2026-12-29 | Teclib / GLPI GenericObject plugin | [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-52728) | [CVE-2026-52728](rules/2026/12/CVE-2026-52728) |
@@ -45,6 +46,11 @@ and rules may follow.
 
 | Date of validation | Vendor/Product | Source | Reason |
 |---|---|---|---|
+| 2027-01-01 | Halo Service Solutions / HaloPSA | [CISA KEV: CVE-2026-160777](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-160777) | Not reproduced: licensed commercial software without a freely available on-premises installer. |
+| 2026-12-31 | Trellix / Trellix HX Console | [CISA KEV: CVE-2026-107101](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-107101) | Not reproduced: appliance that is not available for a lab setup. |
+| 2026-12-31 | Trellix / Trellix HX Console | [CISA KEV: CVE-2026-107105](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-107105) | Not reproduced: appliance that is not available for a lab setup. |
+| 2026-12-31 | Trellix / Trellix HX Console | [CISA KEV: CVE-2026-13403](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-13403) | Not reproduced: appliance that is not available for a lab setup. |
+| 2026-12-31 | Broadcom / VMware vCenter | [CISA KEV: CVE-2026-149566](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-149566) | Not reproduced: licensed virtual appliance that is not available for a lab setup. |
 | 2026-12-30 | CAREL / boss Supervisors | [CISA KEV: CVE-2026-149358](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-149358) | Not reproduced: ICS appliance that is not available for a lab setup. |
 | 2026-12-29 | SonicWall / SMA1000 Appliances | [CISA KEV: CVE-2026-152654](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-152654) | Not reproduced: appliance that is not available for a lab setup. |
 | 2026-12-29 | Rocket Software / Rocket Terminal Emulator Web Edition | [CISA KEV: CVE-2026-155261](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-155261) | Not reproduced: commercial software. The flaw only proxies TCP connections via WebSocket, no host artifacts are expected. |
